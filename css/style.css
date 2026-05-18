@@ -1,0 +1,1030 @@
+/* =============================================
+   CSS VARIABLES & RESET
+   ============================================= */
+:root {
+    --bg: #0d0505;
+    --gold: #d4a444;
+    --panel: #1a0f0a;
+    --text: #e0d5c0;
+    --red: #c0392b;
+    --green: #27ae60;
+    --purple: #8e44ad;
+    --muted: #8b7355;
+    --border: #4a3020;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg);
+    background-image: radial-gradient(ellipse at center, #2a1510 0%, #0d0505 100%);
+    color: var(--text);
+    font-family: 'Georgia', 'Times New Roman', serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10px 0;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 460px;
+    padding: 12px;
+}
+
+/* =============================================
+   TYPOGRAPHY
+   ============================================= */
+.title {
+    text-align: center;
+    font-size: 1.6em;
+    color: var(--gold);
+    text-shadow: 0 0 20px rgba(212, 164, 68, 0.5);
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    text-align: center;
+    font-size: 0.7em;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.phase-badge {
+    text-align: center;
+    font-size: 0.75em;
+    color: var(--muted);
+    letter-spacing: 1px;
+    margin-bottom: 6px;
+    padding: 4px 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+}
+
+.phase-badge span {
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.dev-toggle {
+    display: block;
+    margin: 0 auto 8px;
+    padding: 4px 10px;
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.68em;
+    font-weight: bold;
+}
+
+.dev-toggle.active {
+    color: #1a0a0a;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.dev-panel {
+    background: #100807;
+    border: 1px solid var(--purple);
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    box-shadow: 0 0 12px rgba(142, 68, 173, 0.18);
+}
+
+.dev-title {
+    color: #a569bd;
+    font-size: 0.78em;
+    font-weight: bold;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.dev-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.dev-btn {
+    padding: 7px 5px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.68em;
+    font-weight: bold;
+}
+
+.save-panel {
+    background: rgba(13, 5, 5, 0.68);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px;
+    margin-bottom: 10px;
+}
+
+.save-header {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: 5px;
+    margin-bottom: 6px;
+}
+
+.save-toggle,
+.save-mini-btn {
+    padding: 5px 8px;
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.68em;
+    font-weight: bold;
+}
+
+.save-toggle.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #1a0a0a;
+}
+
+.save-mini-btn:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.autosave-label {
+    color: var(--muted);
+    font-size: 0.66em;
+    text-align: right;
+}
+
+.save-list {
+    display: grid;
+    gap: 5px;
+}
+
+.autosave-card,
+.slot-card,
+.hall-card,
+.save-empty {
+    display: grid;
+    gap: 4px;
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 7px;
+    color: var(--text);
+    font-size: 0.68em;
+}
+
+.slot-card {
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
+
+.slot-actions {
+    display: flex;
+    gap: 4px;
+}
+
+.hall-card b {
+    color: var(--gold);
+}
+
+.hall-card span {
+    color: var(--muted);
+}
+
+/* =============================================
+   WHEEL
+   ============================================= */
+.wheel-wrapper {
+    position: relative;
+    width: 260px;
+    height: 260px;
+    margin: 0 auto 14px;
+}
+
+.wheel {
+    --label-radius: -96px;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    position: relative;
+    overflow: hidden;
+    background: #150a05;
+    box-shadow: 0 0 25px rgba(212, 164, 68, 0.25), inset 0 0 25px rgba(0, 0, 0, 0.5);
+}
+
+.wheel.idle {
+    transition: transform 0.1s linear;
+}
+
+.wheel.spinning {
+    transition: transform 4.5s cubic-bezier(0.12, 0.7, 0.08, 1);
+}
+
+/* Wheel glow pulse while spinning */
+.wheel.spinning {
+    box-shadow: 0 0 40px rgba(212, 164, 68, 0.55), inset 0 0 25px rgba(0,0,0,0.5);
+    animation: wheelGlow 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes wheelGlow {
+    from { box-shadow: 0 0 25px rgba(212,164,68,0.3), inset 0 0 25px rgba(0,0,0,0.5); }
+    to   { box-shadow: 0 0 55px rgba(212,164,68,0.7), inset 0 0 25px rgba(0,0,0,0.5); }
+}
+
+.wheel-segment {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 78px;
+    transform-origin: center center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.58em;
+    font-weight: bold;
+    color: #fff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.9);
+    pointer-events: none;
+    text-align: center;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.pointer {
+    position: absolute;
+    top: -16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 16px solid transparent;
+    border-right: 16px solid transparent;
+    border-top: 26px solid var(--gold);
+    z-index: 10;
+    filter: drop-shadow(0 0 5px rgba(212, 164, 68, 0.8));
+}
+
+.wheel-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--gold);
+    z-index: 5;
+    box-shadow: 0 0 12px rgba(212, 164, 68, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    font-size: 1em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    -webkit-appearance: none;
+    border: 2px solid var(--gold);
+    transition: all 0.2s;
+}
+
+.btn-spin {
+    background: var(--gold);
+    color: #1a0a0a;
+    font-size: 1.15em;
+    box-shadow: 0 4px 12px rgba(212, 164, 68, 0.4);
+}
+
+.btn-fight {
+    background: var(--red);
+    color: #fff;
+    border-color: #e74c3c;
+    box-shadow: 0 4px 12px rgba(192, 57, 43, 0.4);
+}
+
+.btn-action {
+    background: var(--panel);
+    color: var(--text);
+    font-size: 0.85em;
+    padding: 12px;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+.btn:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* =============================================
+   CHARACTER PANEL
+   ============================================= */
+.char-panel {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+}
+
+.char-panel.compact {
+    margin-bottom: 6px;
+}
+
+.char-name {
+    font-size: 1.2em;
+    color: var(--gold);
+    text-align: center;
+    margin-bottom: 6px;
+}
+
+.trait-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 3px 0;
+    border-bottom: 1px solid #3a2015;
+    font-size: 0.78em;
+}
+
+.trait-label {
+    color: var(--muted);
+}
+
+.trait-value {
+    color: var(--text);
+    font-weight: bold;
+    text-align: right;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.stat-box {
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px;
+    text-align: center;
+}
+
+.stat-num {
+    font-size: 1.3em;
+    color: var(--gold);
+    font-weight: bold;
+}
+
+.stat-label {
+    font-size: 0.65em;
+    color: var(--muted);
+}
+
+.ability-text {
+    margin-top: 6px;
+    font-size: 0.75em;
+    color: var(--muted);
+    text-align: center;
+}
+
+.ability-text.passive {
+    margin-top: 2px;
+    font-size: 0.7em;
+    color: #a569bd;
+}
+
+.bonus-tag {
+    display: inline-block;
+    background: #2a1510;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    padding: 2px 8px;
+    font-size: 0.7em;
+    color: var(--gold);
+    margin: 2px;
+}
+
+.summary-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    justify-content: center;
+    margin-top: 4px;
+}
+
+/* =============================================
+   KINGDOM HUB
+   ============================================= */
+.kingdom-hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #24140d, #120806);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.kingdom-title {
+    color: var(--gold);
+    font-size: 1.05em;
+    font-weight: bold;
+}
+
+.kingdom-subtitle {
+    color: var(--muted);
+    font-size: 0.72em;
+    margin-top: 2px;
+}
+
+.gold-pill {
+    flex: 0 0 auto;
+    color: #1a0a0a;
+    background: var(--gold);
+    border-radius: 999px;
+    padding: 7px 10px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.kingdom-status {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.kingdom-status > div {
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 5px;
+    color: var(--text);
+    font-size: 0.68em;
+    text-align: center;
+}
+
+.kingdom-status b {
+    display: block;
+    color: var(--muted);
+    font-size: 0.82em;
+    margin-bottom: 2px;
+}
+
+.kingdom-status .kingdom-message {
+    grid-column: 1 / -1;
+    color: var(--gold);
+    text-align: left;
+    font-size: 0.72em;
+}
+
+.kingdom-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.tab-btn {
+    padding: 9px 4px;
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--muted);
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.7em;
+    font-weight: bold;
+}
+
+.tab-btn.active {
+    color: #1a0a0a;
+    background: var(--gold);
+    border-color: var(--gold);
+}
+
+.kingdom-panel {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 10px;
+}
+
+.kingdom-card {
+    display: grid;
+    grid-template-columns: 34px 1fr auto;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    padding: 9px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    cursor: pointer;
+    font-family: inherit;
+    text-align: left;
+}
+
+.kingdom-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(212, 164, 68, 0.18);
+}
+
+.kingdom-card.contract-active {
+    border-color: var(--purple);
+    box-shadow: 0 0 12px rgba(142, 68, 173, 0.2);
+}
+
+.kingdom-card:disabled {
+    cursor: default;
+    opacity: 0.55;
+}
+
+.kingdom-card-icon {
+    font-size: 1.35em;
+    text-align: center;
+}
+
+.kingdom-card-copy {
+    min-width: 0;
+}
+
+.kingdom-card-title {
+    display: block;
+    color: var(--gold);
+    font-size: 0.84em;
+    font-weight: bold;
+}
+
+.kingdom-card-desc {
+    display: block;
+    color: var(--muted);
+    font-size: 0.72em;
+    line-height: 1.25;
+}
+
+.kingdom-card-meta {
+    color: var(--green);
+    font-size: 0.72em;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+/* =============================================
+   BOSS PREVIEW CARD (Kingdom Hub)
+   ============================================= */
+.boss-preview {
+    background: linear-gradient(135deg, #1f0a0a, #110505);
+    border: 2px solid #7a2020;
+    border-radius: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    animation: bossPreviewIn 0.35s ease;
+}
+
+@keyframes bossPreviewIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.boss-preview-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.boss-preview-icon {
+    font-size: 1.8em;
+    line-height: 1;
+}
+
+.boss-preview-title {
+    flex: 1;
+}
+
+.boss-preview-name {
+    font-size: 0.88em;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.boss-preview-label {
+    font-size: 0.65em;
+    color: var(--muted);
+    margin-top: 1px;
+}
+
+.boss-preview-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.boss-preview-stat {
+    background: #0d0505;
+    border: 1px solid #4a2020;
+    border-radius: 6px;
+    padding: 5px 3px;
+    text-align: center;
+}
+
+.boss-preview-stat .val {
+    font-size: 1em;
+    font-weight: bold;
+    color: #e74c3c;
+}
+
+.boss-preview-stat .lbl {
+    font-size: 0.6em;
+    color: var(--muted);
+}
+
+.boss-preview-special {
+    font-size: 0.7em;
+    color: #a569bd;
+    text-align: center;
+    padding: 4px 6px;
+    background: rgba(142, 68, 173, 0.1);
+    border: 1px solid rgba(142, 68, 173, 0.25);
+    border-radius: 6px;
+}
+
+/* =============================================
+   STATUS EFFECT BAR (Combat)
+   ============================================= */
+.status-bar {
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    flex-wrap: wrap;
+    min-height: 26px;
+    margin-bottom: 4px;
+    padding: 2px 0;
+}
+
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3px 8px;
+    font-size: 0.68em;
+    font-weight: bold;
+    animation: chipIn 0.2s ease;
+}
+
+@keyframes chipIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Per-type chip colours */
+.status-chip.burn-boss  { border-color: #e67e22; color: #e67e22; }
+.status-chip.burn-hero  { border-color: #e74c3c; color: #e74c3c; }
+.status-chip.stun       { border-color: #f1c40f; color: #f1c40f; }
+.status-chip.defend     { border-color: #3498db; color: #3498db; }
+.status-chip.buff       { border-color: #2ecc71; color: #2ecc71; }
+
+/* =============================================
+   COMBAT
+   ============================================= */
+.boss-label {
+    text-align: center;
+    color: #e74c3c;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.hero-label {
+    text-align: center;
+    color: #2ecc71;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.combat-log {
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px;
+    max-height: 140px;
+    overflow-y: auto;
+    margin-bottom: 8px;
+    font-size: 0.75em;
+    line-height: 1.5;
+    -webkit-overflow-scrolling: touch;
+}
+
+.hp-bar-outer {
+    background: #0d0505;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    height: 18px;
+    margin: 3px 0 6px;
+    overflow: hidden;
+}
+
+.hp-bar-inner {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.hp-hero {
+    background: linear-gradient(90deg, #27ae60, #2ecc71);
+}
+
+.hp-boss {
+    background: linear-gradient(90deg, #c0392b, #e74c3c);
+}
+
+.hp-text {
+    text-align: center;
+    font-size: 0.7em;
+}
+
+.combat-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.btn-combat {
+    padding: 11px;
+    font-size: 0.8em;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    font-family: inherit;
+    border: 2px solid var(--border);
+    background: var(--panel);
+    color: var(--text);
+    transition: all 0.15s;
+    -webkit-appearance: none;
+}
+
+.btn-combat:active {
+    transform: scale(0.95);
+    background: #3a1f15;
+}
+
+.btn-combat:disabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.btn-special-glow {
+    border-color: var(--purple) !important;
+    box-shadow: 0 0 10px rgba(142, 68, 173, 0.3);
+}
+
+/* =============================================
+   VISUAL EFFECT ANIMATIONS
+   ============================================= */
+
+/* --- HP bar shake when hero takes damage --- */
+@keyframes shakeHero {
+    0%   { transform: translateX(0); }
+    20%  { transform: translateX(-5px); }
+    40%  { transform: translateX(5px); }
+    60%  { transform: translateX(-4px); }
+    80%  { transform: translateX(4px); }
+    100% { transform: translateX(0); }
+}
+.anim-shake-hero {
+    animation: shakeHero 0.35s ease;
+}
+
+/* --- Boss HP bar shake when boss takes damage --- */
+@keyframes shakeBoss {
+    0%   { transform: translateX(0); }
+    25%  { transform: translateX(-4px); }
+    50%  { transform: translateX(4px); }
+    75%  { transform: translateX(-3px); }
+    100% { transform: translateX(0); }
+}
+.anim-shake-boss {
+    animation: shakeBoss 0.3s ease;
+}
+
+/* --- Red flash overlay on hero HP bar when hit --- */
+@keyframes flashRed {
+    0%   { background: rgba(231, 76, 60, 0.55); }
+    100% { background: transparent; }
+}
+.anim-flash-red::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 4px;
+    animation: flashRed 0.45s ease forwards;
+    pointer-events: none;
+}
+.hp-bar-outer {
+    position: relative; /* needed for ::after overlay */
+}
+
+/* --- Green flash on heal --- */
+@keyframes flashGreen {
+    0%   { box-shadow: inset 0 0 0 2px #2ecc71, 0 0 10px rgba(46,204,113,0.6); }
+    100% { box-shadow: none; }
+}
+.anim-flash-green {
+    animation: flashGreen 0.5s ease;
+}
+
+/* --- Gold flash on crit hit on boss --- */
+@keyframes flashGold {
+    0%   { box-shadow: inset 0 0 0 2px var(--gold), 0 0 14px rgba(212,164,68,0.7); }
+    100% { box-shadow: none; }
+}
+.anim-flash-gold {
+    animation: flashGold 0.45s ease;
+}
+
+/* --- Purple flash on special --- */
+@keyframes flashPurple {
+    0%   { box-shadow: 0 0 18px rgba(142, 68, 173, 0.8); }
+    100% { box-shadow: none; }
+}
+.anim-flash-purple {
+    animation: flashPurple 0.5s ease;
+}
+
+/* --- Burn pulsing glow --- */
+@keyframes burnPulse {
+    0%, 100% { box-shadow: 0 0 6px rgba(230,126,34,0.4); }
+    50%       { box-shadow: 0 0 16px rgba(230,126,34,0.9); }
+}
+.anim-burn-boss {
+    animation: burnPulse 0.9s ease infinite;
+}
+.anim-burn-hero {
+    animation: burnPulse 0.9s ease infinite;
+    /* hero bar uses different colour tint */
+    filter: hue-rotate(-20deg);
+}
+
+/* --- Pop-in animation for result/victory screen --- */
+@keyframes resultPop {
+    0%   { opacity: 0; transform: scale(0.85); }
+    70%  { transform: scale(1.04); }
+    100% { opacity: 1; transform: scale(1); }
+}
+.result-pop {
+    animation: resultPop 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;
+}
+
+/* --- Embark button pulse when ready --- */
+@keyframes embarkPulse {
+    0%, 100% { box-shadow: 0 4px 12px rgba(192,57,43,0.4); }
+    50%       { box-shadow: 0 4px 24px rgba(192,57,43,0.75); }
+}
+.anim-embark-pulse {
+    animation: embarkPulse 1.5s ease infinite;
+}
+
+/* =============================================
+   LOG COLORS
+   ============================================= */
+.log-hit {
+    color: #e74c3c;
+}
+
+.log-heal {
+    color: #2ecc71;
+}
+
+.log-info {
+    color: var(--muted);
+}
+
+.log-boss {
+    color: #d4a444;
+    font-weight: bold;
+}
+
+.log-special {
+    color: #a569bd;
+    font-weight: bold;
+}
+
+/* =============================================
+   RESULT SCREEN
+   ============================================= */
+.result-screen {
+    text-align: center;
+    padding: 16px;
+}
+
+.result-icon {
+    font-size: 3.5em;
+    margin-bottom: 8px;
+}
+
+.result-title {
+    font-size: 1.4em;
+    color: var(--gold);
+    margin-bottom: 4px;
+}
+
+/* =============================================
+   UTILITY
+   ============================================= */
+.hidden {
+    display: none !important;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 380px) {
+    .wheel-wrapper {
+        width: 220px;
+        height: 220px;
+    }
+    .wheel-segment {
+        width: 68px;
+        font-size: 0.5em;
+    }
+    .wheel {
+        --label-radius: -80px;
+    }
+    .title {
+        font-size: 1.3em;
+    }
+    .btn {
+        padding: 12px;
+        font-size: 0.9em;
+    }
+    .btn-spin {
+        font-size: 1em;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .kingdom-status {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .kingdom-tabs {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .dev-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .kingdom-card {
+        grid-template-columns: 30px 1fr;
+    }
+    .kingdom-card-meta {
+        grid-column: 2;
+    }
+    .boss-preview-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}

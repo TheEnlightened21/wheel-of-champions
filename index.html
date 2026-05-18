@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚔️ Wheel of Champions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container" id="app">
+        <!-- HEADER -->
+        <div class="title">⚔️ WHEEL OF CHAMPIONS</div>
+        <div class="subtitle">Spin thy fate • Forge thy legend • Conquer the gauntlet</div>
+        <div class="phase-badge" id="phaseBadge">🎡 <span>Phase 1:</span> Build Your Character</div>
+        <button class="dev-toggle" id="btnDevToggle" type="button">Dev</button>
+
+        <!-- DEVELOPER MODE -->
+        <div id="devPanel" class="dev-panel hidden">
+            <div class="dev-title">Developer Mode</div>
+            <div class="dev-grid">
+                <button class="dev-btn" data-dev-action="gold">+100 Gold</button>
+                <button class="dev-btn" data-dev-action="heal">Full Heal</button>
+                <button class="dev-btn" data-dev-action="potions">Fill Potions</button>
+                <button class="dev-btn" data-dev-action="stats">Boost Stats</button>
+                <button class="dev-btn" data-dev-action="kill">Kill Boss</button>
+                <button class="dev-btn" data-dev-action="god">Infinite HP: Off</button>
+            </div>
+        </div>
+
+        <!-- SAVES / HALL -->
+        <div class="save-panel">
+            <div class="save-header">
+                <button class="save-toggle active" data-save-view="slots" type="button">Saves</button>
+                <button class="save-toggle" data-save-view="hall" type="button">Hall</button>
+                <span class="autosave-label" id="autosaveLabel">Auto-save ready</span>
+            </div>
+            <div id="savePanelBody"></div>
+        </div>
+
+        <!-- WHEEL -->
+        <div class="wheel-wrapper" id="wheelWrapper">
+            <div class="pointer"></div>
+            <div class="wheel idle" id="wheel"></div>
+            <div class="wheel-center">⚔️</div>
+        </div>
+
+        <!-- MAIN BUTTONS -->
+        <button class="btn btn-spin" id="btnSpin">🎰 SPIN THE WHEEL</button>
+        <button class="btn btn-fight hidden" id="btnFight">🏰 ENTER THE VILLAGE</button>
+        <button class="btn btn-action hidden" id="btnReset">🔄 FORGE A NEW HERO</button>
+
+        <!-- CHARACTER PANEL -->
+        <div class="char-panel hidden" id="charPanel">
+            <div class="char-name" id="charName"></div>
+            <div id="traitsList"></div>
+            <div class="summary-row" id="bonusTags"></div>
+            <div class="stats-grid">
+                <div class="stat-box"><div class="stat-num" id="statHP">0</div><div class="stat-label">❤️ Health</div></div>
+                <div class="stat-box"><div class="stat-num" id="statATK">0</div><div class="stat-label">⚔️ Attack</div></div>
+                <div class="stat-box"><div class="stat-num" id="statDEF">0</div><div class="stat-label">🛡️ Defense</div></div>
+                <div class="stat-box"><div class="stat-num" id="statSPD">0</div><div class="stat-label">💨 Speed</div></div>
+            </div>
+            <div class="ability-text" id="specialAbility"></div>
+            <div class="ability-text passive" id="passiveAbility"></div>
+        </div>
+
+        <!-- KINGDOM HUB -->
+        <div id="kingdomArea" class="hidden">
+            <div class="kingdom-hero">
+                <div>
+                    <div class="kingdom-title">🏰 Stonebridge Village</div>
+                    <div class="kingdom-subtitle" id="kingdomProgress"></div>
+                </div>
+                <div class="gold-pill" id="kingdomGold">💰 0</div>
+            </div>
+
+            <div class="kingdom-status" id="kingdomStatus"></div>
+
+            <!-- BOSS PREVIEW (injected by ui.js when tab = paths or always visible) -->
+            <div id="bossPreviewArea"></div>
+
+            <div class="kingdom-tabs">
+                <button class="tab-btn active" data-tab="shop">Shop</button>
+                <button class="tab-btn" data-tab="mercs">Mercs</button>
+                <button class="tab-btn" data-tab="contracts">Contracts</button>
+                <button class="tab-btn" data-tab="forge">Forge</button>
+                <button class="tab-btn" data-tab="paths">Paths</button>
+            </div>
+
+            <div class="kingdom-panel" id="kingdomPanel"></div>
+            <button class="btn btn-fight" id="btnEmbark">⚔️ EMBARK</button>
+        </div>
+
+        <!-- COMBAT AREA -->
+        <div id="combatArea" class="hidden">
+            <!-- BOSS HP -->
+            <div class="char-panel compact">
+                <div class="boss-label" id="bossName"></div>
+                <div class="hp-bar-outer"><div class="hp-bar-inner hp-boss" id="bossHPBar" style="width:100%;"></div></div>
+                <div class="hp-text" id="bossHPText"></div>
+            </div>
+
+            <!-- STATUS EFFECT BAR -->
+            <div class="status-bar" id="statusBar">
+                <!-- filled by combat.js refreshStatusEffects() -->
+            </div>
+
+            <!-- HERO HP -->
+            <div class="char-panel compact">
+                <div class="hero-label">🧑 Your Hero</div>
+                <div class="hp-bar-outer"><div class="hp-bar-inner hp-hero" id="heroHPBar" style="width:100%;"></div></div>
+                <div class="hp-text" id="heroHPText"></div>
+            </div>
+
+            <div class="combat-log" id="combatLog" aria-live="polite"></div>
+            <div class="combat-actions" id="combatActions">
+                <button class="btn-combat" id="btnAttack">⚔️ Attack</button>
+                <button class="btn-combat" id="btnDefend">🛡️ Defend</button>
+                <button class="btn-combat btn-special-glow" id="btnSpecial">✨ Special</button>
+                <button class="btn-combat" id="btnPotion">🧪 Potion (3)</button>
+            </div>
+            <button class="btn btn-action hidden" id="btnContinue">▶ Continue to Next Boss</button>
+        </div>
+
+        <!-- RESULT -->
+        <div id="resultArea" class="hidden result-screen"></div>
+    </div>
+
+    <!-- SCRIPTS (order matters: data → state → modules → ui → main) -->
+    <script src="js/data.js"></script>
+    <script src="js/state.js"></script>
+    <script src="js/wheel.js"></script>
+    <script src="js/hero-builder.js"></script>
+    <script src="js/combat.js"></script>
+    <script src="js/kingdom.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
